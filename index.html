@@ -459,32 +459,88 @@
       }
 
       .closing {
-        padding-block: 72px;
+        padding-block: 82px;
         color: var(--white);
         background: var(--green-dark);
       }
 
       .closing-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        display: grid;
         gap: 30px;
       }
 
+      .closing-intro {
+        max-width: 700px;
+      }
+
       .closing h2 {
-        max-width: 640px;
+        max-width: 680px;
         font-size: clamp(36px, 5vw, 54px);
       }
 
-      .closing .button {
-        flex-shrink: 0;
+      .closing-copy {
+        max-width: 500px;
+        margin: 18px 0 0;
+        color: rgb(255 255 255 / 76%);
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .contact-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .contact-link {
+        min-height: 94px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px;
+        border: 1px solid rgb(255 255 255 / 18%);
+        border-radius: 7px;
+        color: var(--white);
+        background: rgb(255 255 255 / 5%);
+        text-decoration: none;
+        transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+      }
+
+      .contact-link:hover {
+        transform: translateY(-3px);
+        border-color: rgb(215 227 189 / 75%);
+        background: rgb(255 255 255 / 10%);
+      }
+
+      .contact-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 50%;
         color: var(--green-dark);
         background: var(--lime);
       }
 
-      .closing .button:hover {
-        background: var(--white);
-        transform: translateY(-2px);
+      .contact-icon svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .contact-label {
+        display: block;
+        margin-bottom: 5px;
+        color: rgb(255 255 255 / 70%);
+        font-size: 11px;
+        font-weight: 650;
+      }
+
+      .contact-value {
+        display: block;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        font-weight: 700;
       }
 
       .site-footer {
@@ -584,9 +640,8 @@
           max-height: 440px;
         }
 
-        .closing-inner {
-          align-items: flex-start;
-          flex-direction: column;
+        .contact-links {
+          grid-template-columns: 1fr;
         }
       }
 
@@ -689,7 +744,7 @@
         <div class="nav-links">
           <a href="#services">Services</a>
           <a href="#approach">Our approach</a>
-          <a class="nav-cta" href="#inspiration">Explore ideas <span aria-hidden="true">↗</span></a>
+          <a class="nav-cta" href="#contact">Contact us <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
     </header>
@@ -809,13 +864,41 @@
         </div>
       </section>
 
-      <section class="closing" aria-labelledby="closing-title">
+      <section class="closing" id="contact" aria-labelledby="closing-title">
         <div class="closing-inner wrap">
-          <div>
+          <div class="closing-intro">
             <p class="eyebrow">Your next chapter at home</p>
-            <h2 id="closing-title">There’s potential in every space.</h2>
+            <h2 id="closing-title">Let’s talk about your project.</h2>
+            <p class="closing-copy">Call, message us on WhatsApp, or send an email to start a conversation about your construction or renovation project.</p>
           </div>
-          <a class="button" href="#services">Find the right place to start <span class="button-arrow" aria-hidden="true">→</span></a>
+          <div class="contact-links" aria-label="Contact Libe">
+            <a class="contact-link" href="tel:+27633113045" aria-label="Call Libe at 063 311 3045">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M6.7 3.8 9.5 3l2 4.7-2 1.8a14.6 14.6 0 0 0 5 5l1.8-2 4.7 2-.8 2.8c-.4 1.3-1.7 2-3 1.8A16.9 16.9 0 0 1 4.9 6.8c-.2-1.3.5-2.6 1.8-3Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span><span class="contact-label">Call us</span><strong class="contact-value">063 311 3045</strong></span>
+            </a>
+            <a class="contact-link" href="https://wa.me/27633113045" target="_blank" rel="noopener noreferrer" aria-label="Chat with Libe on WhatsApp at 063 311 3045">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M20.2 11.6a8.2 8.2 0 0 1-12.1 7.2l-4.1 1.1 1.1-4a8.2 8.2 0 1 1 15.1-4.3Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 8.2c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.6 1 1.4 1.7 2.4 2.2.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .3-.2.8-.5 1-.4.4-1 .6-1.6.5-1-.1-2.3-.7-3.6-1.8-1-.9-1.8-2.1-2-3.1-.2-.9 0-1.6.3-2.1Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <span><span class="contact-label">WhatsApp</span><strong class="contact-value">063 311 3045</strong></span>
+            </a>
+            <a class="contact-link" href="mailto:nahalibe11@gmail.com" aria-label="Email Libe at nahalibe11@gmail.com">
+              <span class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="5" width="17" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="m4.5 7 7.5 5.5L19.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span><span class="contact-label">Email</span><strong class="contact-value">nahalibe11@gmail.com</strong></span>
+            </a>
+          </div>
         </div>
       </section>
     </main>
