@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <defs>
+    <linearGradient id="room" x1="450" y1="0" x2="450" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8E6DC"/>
+      <stop offset="1" stop-color="#C7C4B6"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="202" y1="110" x2="202" y2="550" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A8B5AA"/>
+      <stop offset="1" stop-color="#536C5A"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#room)" d="M0 0h900v900H0z"/>
+  <path fill="#F3F0E7" d="M0 0h900v110H0z"/>
+  <path fill="#BDBCAF" d="M0 110h900v14H0z"/>
+  <path fill="#E5E1D5" d="M83 135h339v415H83z"/>
+  <path fill="url(#glass)" d="M101 153h145v378H101z"/>
+  <path fill="#8E9C8E" d="M262 153h142v378H262z"/>
+  <path fill="#E9E4D7" d="M246 141h16v409h-16z"/>
+  <path fill="#F0EBE0" d="M439 0h461v550H439z"/>
+  <path fill="#C4BDAF" d="M473 168h372v355H473z"/>
+  <path fill="#B0BCAF" d="M492 185h163v320H492z"/>
+  <path fill="#8D9C8D" d="M671 185h156v320H671z"/>
+  <path fill="#EBE5D8" d="M656 171h15v352h-15z"/>
+  <path fill="#C3BBAA" d="M0 550h900v350H0z"/>
+  <path fill="#D8D0BF" d="m0 651 900-105v354H0V651Z"/>
+  <path fill="#F7F1E5" d="M0 535h900v20H0z"/>
+  <path fill="#A89B85" d="M165 533h570v19H165z"/>
+  <path fill="#C4B8A4" d="M202 552h25v91h-25zm471 0h25v91h-25z"/>
+  <path fill="#B7A58C" d="M148 641h620v34H148z"/>
+  <path fill="#E0D4C0" d="M170 675h575v78H170z"/>
+  <path fill="#D1C2AA" d="M194 753h526v26H194z"/>
+  <path fill="#65765F" d="M120 802c-5-81 19-141 71-169 33 39 45 96 32 169h-103Z"/>
+  <path fill="#7A896C" d="M159 805c-40-66-35-124 2-172 48 31 71 84 65 172h-67Z"/>
+  <path fill="#8B795F" d="M93 816h169v18H93z"/>
+  <path fill="#D0C4AE" d="M777 813h72v21h-72z"/>
+</svg>

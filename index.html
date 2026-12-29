@@ -5,139 +5,826 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Libe constructions and renovations provides house renovation and construction services."
+      content="Libe constructions and renovations creates thoughtful spaces through quality building and home renovation."
     />
-    <title>Libe constructions and renovations</title>
+    <meta name="theme-color" content="#f6f5f0" />
+    <title>Libe | Construction &amp; Renovation</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='20' fill='%23214f3b'/%3E%3Ctext x='50%25' y='54%25' fill='white' font-family='Georgia,serif' font-size='25' text-anchor='middle' dominant-baseline='middle'%3EL%3C/text%3E%3C/svg%3E" />
     <style>
       :root {
         color-scheme: light;
-        --ink: #19211d;
-        --muted: #637069;
-        --cream: #f4f1e8;
-        --green: #1f6b4f;
-        --gold: #d4a64b;
+        --ink: #1d2924;
+        --muted: #68756e;
+        --paper: #f6f5f0;
         --white: #fff;
+        --green: #214f3b;
+        --green-dark: #183b2c;
+        --lime: #d7e3bd;
+        --line: #e4e6de;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: "Helvetica Neue", Arial, sans-serif;
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 88px;
       }
 
       body {
         margin: 0;
-        min-height: 100vh;
-        font-family: Arial, Helvetica, sans-serif;
         color: var(--ink);
-        background: var(--cream);
+        background: var(--paper);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
       }
 
-      main {
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 24px;
+      a {
+        color: inherit;
       }
 
-      .card {
-        width: min(680px, 100%);
-        padding: 56px;
-        border: 1px solid rgb(25 33 29 / 12%);
-        border-radius: 24px;
-        background:
-          linear-gradient(135deg, rgb(255 255 255 / 88%), rgb(255 255 255 / 70%)),
-          var(--white);
-        box-shadow: 0 24px 60px rgb(25 33 29 / 10%);
-      }
-
-      .mark {
-        width: 44px;
-        height: 44px;
-        display: grid;
-        place-items: center;
-        margin-bottom: 28px;
-        border-radius: 12px;
-        color: var(--white);
-        background: var(--green);
-        font-size: 22px;
-        font-weight: 700;
-      }
-
-      h1 {
-        max-width: 520px;
-        margin: 0 0 18px;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: clamp(38px, 8vw, 68px);
-        line-height: 0.98;
-        letter-spacing: -0.04em;
-      }
-
-      p {
-        max-width: 520px;
-        margin: 0 0 32px;
-        color: var(--muted);
-        font-size: 18px;
-        line-height: 1.65;
-      }
-
-      .link {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        min-height: 52px;
-        padding: 14px 18px;
-        border: 2px solid var(--green);
-        border-radius: 12px;
-        color: var(--green);
-        font-weight: 700;
-        text-decoration: none;
-        transition: 160ms ease;
-      }
-
-      .link::after {
-        content: "↗";
-        color: var(--gold);
-        font-size: 20px;
-      }
-
-      .link:hover,
-      .link:focus-visible {
-        color: var(--white);
-        background: var(--green);
-        transform: translateY(-2px);
-      }
-
-      .link:focus-visible {
-        outline: 3px solid rgb(212 166 75 / 55%);
+      a:focus-visible {
+        outline: 3px solid #9ab67b;
         outline-offset: 4px;
       }
 
-      @media (max-width: 520px) {
-        .card {
-          padding: 36px 24px;
-          border-radius: 18px;
+      .wrap {
+        width: min(1160px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 10;
+        top: 0;
+        border-bottom: 1px solid rgb(29 41 36 / 8%);
+        background: rgb(246 245 240 / 94%);
+        backdrop-filter: blur(14px);
+      }
+
+      .nav {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        width: 39px;
+        height: 39px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--white);
+        background: var(--green);
+        font-family: var(--serif);
+        font-size: 23px;
+      }
+
+      .brand-name {
+        display: grid;
+        gap: 3px;
+        font-size: 13px;
+        font-weight: 750;
+        letter-spacing: 0.035em;
+      }
+
+      .brand-name span {
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 650;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(18px, 3vw, 36px);
+      }
+
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+      }
+
+      .nav-links a:not(.nav-cta):hover {
+        color: var(--green);
+      }
+
+      .nav-links .nav-cta {
+        padding: 12px 18px;
+        border-radius: 999px;
+        color: var(--white);
+        background: var(--green);
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      .nav-cta:hover,
+      .button-primary:hover {
+        background: var(--green-dark);
+        transform: translateY(-2px);
+      }
+
+      .hero {
+        position: relative;
+        min-height: 590px;
+        display: grid;
+        align-items: center;
+        overflow: hidden;
+        isolation: isolate;
+        color: var(--white);
+        background: #39433b;
+      }
+
+      .hero::before {
+        position: absolute;
+        z-index: -2;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgb(16 29 22 / 78%) 0%, rgb(16 29 22 / 49%) 53%, rgb(16 29 22 / 12%) 100%),
+          url("images/hero-home.svg") center 55% / cover;
+        content: "";
+      }
+
+      .hero-content {
+        width: min(700px, 100%);
+        padding-block: 88px 100px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 22px;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 27px;
+        height: 1px;
+        background: var(--lime);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+      }
+
+      h1 {
+        max-width: 700px;
+        margin-bottom: 22px;
+        font-size: clamp(50px, 8vw, 88px);
+        letter-spacing: -0.045em;
+        line-height: 0.99;
+      }
+
+      .hero-copy {
+        max-width: 490px;
+        margin-bottom: 32px;
+        color: rgb(255 255 255 / 84%);
+        font-size: clamp(16px, 2vw, 18px);
+        line-height: 1.7;
+      }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .button {
+        min-height: 49px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 13px 20px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+      }
+
+      .button-primary {
+        color: var(--white);
+        background: var(--green);
+      }
+
+      .button-light {
+        border-color: rgb(255 255 255 / 64%);
+        color: var(--white);
+        background: rgb(255 255 255 / 7%);
+      }
+
+      .button-light:hover {
+        color: var(--ink);
+        background: var(--white);
+      }
+
+      .button-arrow {
+        font-size: 17px;
+        line-height: 1;
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        align-items: end;
+        gap: 64px;
+        padding-block: 100px 75px;
+      }
+
+      .section-label {
+        margin-bottom: 16px;
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin-bottom: 0;
+        font-size: clamp(38px, 5vw, 58px);
+        letter-spacing: -0.035em;
+        line-height: 1.06;
+      }
+
+      .intro-copy {
+        max-width: 510px;
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.85;
+      }
+
+      .services {
+        padding-block: 35px 100px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 30px;
+      }
+
+      .section-heading h2 {
+        max-width: 500px;
+      }
+
+      .section-heading > p {
+        max-width: 320px;
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .service-card {
+        min-height: 230px;
+        padding: 30px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 38px rgb(29 41 36 / 8%);
+      }
+
+      .service-number {
+        display: block;
+        margin-bottom: 33px;
+        color: #7d9785;
+        font-family: var(--serif);
+        font-size: 17px;
+      }
+
+      .service-card h3 {
+        margin-bottom: 10px;
+        font-family: var(--serif);
+        font-size: 25px;
+        font-weight: 400;
+      }
+
+      .service-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .gallery {
+        padding-block: 82px 95px;
+        background: #eeeee7;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr 0.8fr;
+        gap: 16px;
+        margin-top: 32px;
+      }
+
+      .gallery-card {
+        position: relative;
+        min-height: 340px;
+        overflow: hidden;
+        border-radius: 6px;
+        background: #c9c9bf;
+      }
+
+      .gallery-card img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        object-fit: cover;
+        transition: transform 350ms ease;
+      }
+
+      .gallery-card:hover img {
+        transform: scale(1.045);
+      }
+
+      .gallery-card::after {
+        position: absolute;
+        inset: 35% 0 0;
+        background: linear-gradient(transparent, rgb(13 23 18 / 68%));
+        content: "";
+      }
+
+      .gallery-caption {
+        position: absolute;
+        z-index: 1;
+        right: 22px;
+        bottom: 20px;
+        left: 22px;
+        margin: 0;
+        color: var(--white);
+        font-family: var(--serif);
+        font-size: 22px;
+      }
+
+      .approach {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 72px;
+        padding-block: 100px;
+      }
+
+      .approach-photo {
+        width: 100%;
+        min-height: 455px;
+        border-radius: 6px;
+        object-fit: cover;
+      }
+
+      .approach-copy > p:not(.section-label) {
+        margin: 22px 0 30px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .steps {
+        display: grid;
+        gap: 0;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        gap: 15px;
+        padding-block: 16px;
+        border-top: 1px solid var(--line);
+      }
+
+      .step-number {
+        color: var(--green);
+        font-family: var(--serif);
+        font-size: 17px;
+      }
+
+      .step h3 {
+        margin-bottom: 5px;
+        font-size: 14px;
+      }
+
+      .step p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .closing {
+        padding-block: 72px;
+        color: var(--white);
+        background: var(--green-dark);
+      }
+
+      .closing-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+      }
+
+      .closing h2 {
+        max-width: 640px;
+        font-size: clamp(36px, 5vw, 54px);
+      }
+
+      .closing .button {
+        flex-shrink: 0;
+        color: var(--green-dark);
+        background: var(--lime);
+      }
+
+      .closing .button:hover {
+        background: var(--white);
+        transform: translateY(-2px);
+      }
+
+      .site-footer {
+        padding-block: 24px;
+        color: var(--muted);
+        background: var(--green-dark);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 20px;
+        border-top: 1px solid rgb(255 255 255 / 16%);
+        font-size: 11px;
+      }
+
+      .footer-inner p {
+        margin: 0;
+      }
+
+      .footer-inner a {
+        color: var(--white);
+        text-decoration: none;
+      }
+
+      @media (max-width: 760px) {
+        .wrap {
+          width: min(100% - 36px, 600px);
         }
 
-        p {
-          font-size: 16px;
+        .nav {
+          min-height: 70px;
+        }
+
+        .nav-links {
+          gap: 15px;
+        }
+
+        .nav-links a {
+          font-size: 12px;
+        }
+
+        .nav-links .nav-cta {
+          padding: 10px 13px;
+        }
+
+        .hero {
+          min-height: 555px;
+        }
+
+        .hero::before {
+          background:
+            linear-gradient(90deg, rgb(16 29 22 / 76%), rgb(16 29 22 / 32%)),
+            url("images/hero-home.svg") center / cover;
+        }
+
+        .hero-content {
+          padding-block: 76px;
+        }
+
+        .intro,
+        .approach {
+          grid-template-columns: 1fr;
+          gap: 25px;
+          padding-block: 72px;
+        }
+
+        .services {
+          padding-bottom: 72px;
+        }
+
+        .service-card {
+          min-height: 210px;
+          padding: 23px;
+        }
+
+        .gallery {
+          padding-block: 68px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .gallery-card {
+          min-height: 270px;
+        }
+
+        .gallery-card:first-child {
+          grid-column: 1 / -1;
+        }
+
+        .approach-photo {
+          min-height: 350px;
+          max-height: 440px;
+        }
+
+        .closing-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .wrap {
+          width: calc(100% - 32px);
+        }
+
+        .brand-name {
+          font-size: 12px;
+        }
+
+        .brand-name span {
+          font-size: 8px;
+        }
+
+        .brand-mark {
+          width: 35px;
+          height: 35px;
+        }
+
+        .nav-links {
+          gap: 12px;
+        }
+
+        .nav-links a {
+          font-size: 11px;
+        }
+
+        .nav-links a:nth-child(2) {
+          display: none;
+        }
+
+        .hero {
+          min-height: 520px;
+        }
+
+        .hero-content {
+          padding-block: 64px;
+        }
+
+        .button {
+          padding-inline: 16px;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .service-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .service-card {
+          min-height: 0;
+        }
+
+        .service-number {
+          margin-bottom: 22px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-card,
+        .gallery-card:first-child {
+          min-height: 275px;
+          grid-column: auto;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
         }
       }
     </style>
   </head>
   <body>
-    <main>
-      <article class="card">
-        <div class="mark" aria-hidden="true">L</div>
-        <h1>Built for homes that matter.</h1>
-        <p>
-          Quality construction and renovation services for projects big and small.
-        </p>
-        <a
-          class="link"
-          href="https://lethabolibe-netizen.github.io/Libe-constructions-and-renovations-/"
-        >
-          Libe constructions and renovations
+    <header class="site-header" id="top">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Libe constructions and renovations, home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span class="brand-name">
+            Libe
+            <span>Construction &amp; renovation</span>
+          </span>
         </a>
-      </article>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#approach">Our approach</a>
+          <a class="nav-cta" href="#inspiration">Explore ideas <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content wrap">
+          <p class="eyebrow">Construction · Renovation · Care</p>
+          <h1 id="hero-title">A better space starts with a good plan.</h1>
+          <p class="hero-copy">
+            Thoughtful building and renovation for the place you call home. Let's make room for what matters.
+          </p>
+          <div class="button-row">
+            <a class="button button-primary" href="#services">Explore our services <span class="button-arrow" aria-hidden="true">→</span></a>
+            <a class="button button-light" href="#approach">How we approach a project</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro wrap" aria-labelledby="intro-title">
+        <div>
+          <p class="section-label">Made for living</p>
+          <h2 id="intro-title">Built around the way you live.</h2>
+        </div>
+        <p class="intro-copy">
+          Every home has its own character and every project its own possibilities. Libe brings construction and renovation together to help you shape spaces that feel considered, comfortable, and truly yours.
+        </p>
+      </section>
+
+      <section class="services wrap" id="services" aria-labelledby="services-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">What we do</p>
+            <h2 id="services-title">From first plans to finishing touches.</h2>
+          </div>
+          <p>Whether you're rethinking a room or planning something new, start with the work that matters most to you.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <h3>Home renovations</h3>
+            <p>Refresh a favorite room or rethink your home with changes that make everyday living feel better.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <h3>Construction</h3>
+            <p>Build with a clear vision, thoughtful choices, and the details that make a space feel like yours.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <h3>Home improvements</h3>
+            <p>Make practical updates that bring new comfort, function, and character to the spaces you use every day.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="gallery" id="inspiration" aria-labelledby="gallery-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">A little inspiration</p>
+              <h2 id="gallery-title">Room to imagine.</h2>
+            </div>
+            <p>A few ideas for the warm, welcoming spaces a thoughtful project can bring to life.</p>
+          </div>
+          <div class="gallery-grid">
+            <figure class="gallery-card">
+              <img src="images/living-room.svg" alt="Bright contemporary living room opening onto a garden" loading="lazy" />
+              <figcaption class="gallery-caption">Open, easy living</figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <img src="images/natural-details.svg" alt="Warm modern interior with natural textures" loading="lazy" />
+              <figcaption class="gallery-caption">Natural details</figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <img src="images/fresh-start.svg" alt="Calm and welcoming renovated living space" loading="lazy" />
+              <figcaption class="gallery-caption">A fresh perspective</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="approach wrap" id="approach" aria-labelledby="approach-title">
+        <img
+          class="approach-photo"
+          src="images/craftsperson.svg"
+          alt="Craftsperson working carefully on a building project"
+          loading="lazy"
+        />
+        <div class="approach-copy">
+          <p class="section-label">A thoughtful process</p>
+          <h2 id="approach-title">Good work begins with listening.</h2>
+          <p>Clear communication and a considered plan help turn a big idea into the next practical step.</p>
+          <div class="steps">
+            <div class="step">
+              <span class="step-number">01</span>
+              <div>
+                <h3>Share your ideas</h3>
+                <p>Think about what you need, what you love, and what you'd like to change.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-number">02</span>
+              <div>
+                <h3>Shape a clear plan</h3>
+                <p>Bring the priorities into focus and map out a considered direction.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-number">03</span>
+              <div>
+                <h3>Build with care</h3>
+                <p>Move from plan to progress, keeping the details and the bigger picture in view.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="closing-inner wrap">
+          <div>
+            <p class="eyebrow">Your next chapter at home</p>
+            <h2 id="closing-title">There’s potential in every space.</h2>
+          </div>
+          <a class="button" href="#services">Find the right place to start <span class="button-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner wrap">
+        <p>© <span id="year">2026</span> Libe constructions and renovations</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
   </body>
 </html>
