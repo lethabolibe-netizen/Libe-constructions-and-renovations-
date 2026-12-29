@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Libe constructions and renovations creates thoughtful spaces through quality building and home renovation."
+      content="Libe constructions and renovations brings 22 years of experience to building, ceiling work, geyser installation, wall skimming, and bathroom renovation."
     />
     <meta name="theme-color" content="#f6f5f0" />
     <title>Libe | Construction &amp; Renovation</title>
@@ -360,7 +360,7 @@
 
       .gallery-grid {
         display: grid;
-        grid-template-columns: 1.2fr 0.8fr 0.8fr;
+        grid-template-columns: repeat(4, 1fr);
         gap: 16px;
         margin-top: 32px;
       }
@@ -624,15 +624,11 @@
         }
 
         .gallery-grid {
-          grid-template-columns: 1fr 1fr;
+          grid-template-columns: repeat(2, 1fr);
         }
 
         .gallery-card {
           min-height: 270px;
-        }
-
-        .gallery-card:first-child {
-          grid-column: 1 / -1;
         }
 
         .approach-photo {
@@ -744,6 +740,7 @@
         <div class="nav-links">
           <a href="#services">Services</a>
           <a href="#approach">Our approach</a>
+          <a href="#projects">Our work</a>
           <a class="nav-cta" href="#contact">Contact us <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
@@ -770,7 +767,7 @@
           <h2 id="intro-title">Built around the way you live.</h2>
         </div>
         <p class="intro-copy">
-          Every home has its own character and every project its own possibilities. Libe brings construction and renovation together to help you shape spaces that feel considered, comfortable, and truly yours.
+          With <strong>22 years of experience</strong>, Libe brings construction and renovation know-how to every project. Every home has its own character and possibilities, and the details should feel considered, comfortable, and truly yours.
         </p>
       </section>
 
@@ -801,27 +798,31 @@
         </div>
       </section>
 
-      <section class="gallery" id="inspiration" aria-labelledby="gallery-title">
+      <section class="gallery" id="projects" aria-labelledby="gallery-title">
         <div class="wrap">
           <div class="section-heading">
             <div>
-              <p class="section-label">A little inspiration</p>
-              <h2 id="gallery-title">Room to imagine.</h2>
+              <p class="section-label">Our work</p>
+              <h2 id="gallery-title">Built and finished with care.</h2>
             </div>
-            <p>A few ideas for the warm, welcoming spaces a thoughtful project can bring to life.</p>
+            <p>A look at ceiling work, geyser installation, wall skimming, and a bathroom renovation.</p>
           </div>
           <div class="gallery-grid">
             <figure class="gallery-card">
-              <img src="images/living-room.svg" alt="Bright contemporary living room opening onto a garden" loading="lazy" />
-              <figcaption class="gallery-caption">Open, easy living</figcaption>
+              <img src="images/ceiling-work.jpg" alt="Decorative ceiling and lighting detail in a kitchen" loading="lazy" />
+              <figcaption class="gallery-caption">Ceiling work</figcaption>
             </figure>
             <figure class="gallery-card">
-              <img src="images/natural-details.svg" alt="Warm modern interior with natural textures" loading="lazy" />
-              <figcaption class="gallery-caption">Natural details</figcaption>
+              <img src="images/geyser-installation.jpg" alt="Geyser installed on the exterior brick wall of a house" loading="lazy" />
+              <figcaption class="gallery-caption">Geyser installation</figcaption>
             </figure>
             <figure class="gallery-card">
-              <img src="images/fresh-start.svg" alt="Calm and welcoming renovated living space" loading="lazy" />
-              <figcaption class="gallery-caption">A fresh perspective</figcaption>
+              <img src="images/wall-skimming.jpg" alt="Freshly skimmed interior walls above a tiled floor" loading="lazy" />
+              <figcaption class="gallery-caption">Wall skimming</figcaption>
+            </figure>
+            <figure class="gallery-card">
+              <img src="images/bathroom-renovation.jpg" alt="Bathroom renovation with tiled walls, a freestanding bath, and glass shower" loading="lazy" />
+              <figcaption class="gallery-caption">Bathroom renovation</figcaption>
             </figure>
           </div>
         </div>
